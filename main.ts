@@ -1,8 +1,14 @@
 import { readFileSync } from "node:fs";
 
-// Resolve relative to this module so the entry works from any working directory.
+// Locate text.txt independently of the working directory.
 const entryUrl = new URL("./text.txt", import.meta.url);
 const entryText = readFileSync(entryUrl, "utf8");
+const lineLength = entryText.trim().length;
 
-// Write verbatim to preserve whitespace without adding a newline.
+if (lineLength > 200) {
+  console.error(`Error: text.txt must be at most 200 characters after trimming (found ${lineLength}).`);
+  process.exit(1);
+}
+
+// Preserve the original whitespace when printing.
 process.stdout.write(entryText);
